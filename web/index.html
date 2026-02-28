@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STOPS Utility Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow background-glow-a"></div>
+    <div class="background-glow background-glow-b"></div>
+    <main class="layout app-shell">
+      <aside class="left-rail card">
+        <p class="eyebrow">STOPS Utility</p>
+        <div class="mode-control">
+          <span class="mode-label mode-label-setup">Initial Setup</span>
+          <span class="mode-label mode-label-calibration">Calibration</span>
+          <span class="mode-label mode-label-project">Project</span>
+          <div class="mode-selector" id="modeSelector" data-active="setup">
+            <div class="mode-indicator"></div>
+            <button class="mode-btn active" data-mode="setup" aria-label="Initial Setup"></button>
+            <button class="mode-btn" data-mode="calibration" aria-label="Calibration"></button>
+            <button class="mode-btn" data-mode="project" aria-label="Project"></button>
+          </div>
+        </div>
+        <div class="nav-steps-wrap">
+          <h3 id="navStepTitle">Setup Steps</h3>
+          <div id="navStepList" class="nav-step-list"></div>
+        </div>
+      </aside>
+
+      <section class="main-area">
+        <header class="hero">
+          <p>
+            Configure existing conditions, calibrate with observed ridership, and
+            execute project forecasts in one guided workflow.
+          </p>
+        </header>
+
+        <section class="card workspace-card">
+          <div class="workspace-controls">
+            <label for="workspacePath">STOPS Workspace Folder</label>
+            <div class="workspace-row">
+              <input
+                id="workspacePath"
+                type="text"
+                placeholder="C:\STOPS Calibration\MyRegionSTOPS"
+              />
+              <button id="browseWorkspaceBtn" class="btn btn-secondary">Browse</button>
+              <button id="loadWorkspaceBtn" class="btn btn-primary">Load</button>
+              <button id="initWorkspaceBtn" class="btn btn-secondary">Initialize From Baseline</button>
+            </div>
+            <p class="hint">
+              Loads or creates a local STOPS workspace.
+            </p>
+          </div>
+          <div class="workspace-status">
+            <div class="status-pill" id="workspaceStatusPill">Status: Pending</div>
+          </div>
+          <p id="workspaceMessage" class="message"></p>
+        </section>
+
+        <div class="content-grid">
+          <section class="main-column">
+          <article class="card mode-panel active" data-panel="setup">
+            <div class="panel-header">
+              <h2>Setup Control + Approach Wizard</h2>
+              <p>
+                Complete control-file basics, answer approach questions, then review
+                the selections that populate a partial control file.
+              </p>
+            </div>
+            <section id="setupQuizSection" class="fade-section hidden">
+              <div class="quiz-pages">
+                <section class="quiz-page is-active" data-page="1">
+                  <div class="wizard-grid">
+                    <label class="wizard-field">
+                      <span>Name of the Project</span>
+                      <input id="projectNameInput" type="text" placeholder="Example: North Corridor BRT" />
+                    </label>
+                    <label class="wizard-field">
+                      <span>System Name</span>
+                      <input id="systemNameInput" type="text" placeholder="Example: Metro Transit" />
+                    </label>
+                    <label class="wizard-field">
+                      <span>Geography Type</span>
+                      <select id="geographyTypeInput">
+                        <option value="A2" selected>A2 (ACS 2016)</option>
+                      </select>
+                    </label>
+                    <label class="wizard-field">
+                      <span>Primary State</span>
+                      <select id="state1Input"></select>
+                    </label>
+                    <label class="wizard-field wizard-field-full">
+                      <span>MPO</span>
+                      <select id="mpoInput"></select>
+                    </label>
+                    <label class="wizard-field">
+                      <span>GTFS Connections</span>
+                      <select id="gtfsConnectionsInput">
+                        <option value="04" selected>04 (Walk PNR and KNR)</option>
+                      </select>
+                    </label>
+                    <label class="wizard-field wizard-toggle">
+                      <span>Project covers multiple states?</span>
+                      <input id="multiStateToggle" type="checkbox" />
+                    </label>
+                    <label class="wizard-field hidden" id="state2Field">
+                      <span>Additional State 2</span>
+                      <select id="state2Input"></select>
+                    </label>
+                    <label class="wizard-field hidden" id="state3Field">
+                      <span>Additional State 3</span>
+                      <select id="state3Input"></select>
+                    </label>
+                  </div>
+                </section>
+
+                <section class="quiz-page" data-page="2">
+                  <div class="survey-grid">
+                    <div class="survey-card">
+                      <p>Recent onboard survey for all services?</p>
+                      <div class="survey-options">
+                        <label><input type="radio" name="q_recent_all" value="yes" /> Yes</label>
+                        <label><input type="radio" name="q_recent_all" value="no" /> No</label>
+                      </div>
+                    </div>
+                    <div class="survey-card">
+                      <p>Survey available for select services only?</p>
+                      <div class="survey-options">
+                        <label><input type="radio" name="q_select_services" value="yes" /> Yes</label>
+                        <label><input type="radio" name="q_select_services" value="no" /> No</label>
+                      </div>
+                    </div>
+                    <div class="survey-card">
+                      <p>Old survey plus recent route counts?</p>
+                      <div class="survey-options">
+                        <label><input type="radio" name="q_old_plus_counts" value="yes" /> Yes</label>
+                        <label><input type="radio" name="q_old_plus_counts" value="no" /> No</label>
+                      </div>
+                    </div>
+                    <div class="survey-card">
+                      <p>Survey includes origin latitude/longitude?</p>
+                      <div class="survey-options">
+                        <label><input type="radio" name="q_origin_latlon" value="yes" /> Yes</label>
+                        <label><input type="radio" name="q_origin_latlon" value="no" /> No</label>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="quiz-page" data-page="3">
+                  <div id="controlFileResult" class="result-card"></div>
+                </section>
+              </div>
+              <p id="wizardError" class="message"></p>
+              <div class="wizard-actions">
+                <button id="wizardBackBtn" class="btn btn-secondary hidden" type="button">Back</button>
+                <button id="wizardNextBtn" class="btn btn-primary" type="button">Continue to Next Page</button>
+              </div>
+            </section>
+            <section id="processingSection" class="processing-section hidden">
+              <h3>STOPS Data Processing</h3>
+              <p class="hint">Run individual STOPS processing steps after data gathering.</p>
+              <div id="processingTaskList" class="task-list"></div>
+              <p id="processingMessage" class="message"></p>
+            </section>
+          </article>
+
+          <article class="card mode-panel" data-panel="calibration">
+            <div class="panel-header">
+              <h2>Calibration Continuation</h2>
+              <p>
+                Continue from an existing folder, compare modeled and observed
+                ridership, and lock a calibrated baseline.
+              </p>
+            </div>
+            <div id="calibrationChecklist" class="checklist"></div>
+            <button id="markCalibrationCompleteBtn" class="btn btn-secondary">Mark Calibration Complete</button>
+          </article>
+
+          <article class="card mode-panel" data-panel="project">
+            <div class="panel-header">
+              <h2>Project Forecast Setup</h2>
+              <p>
+                Build project scenarios using calibrated assumptions and produce
+                reporting-ready ridership impact outputs.
+              </p>
+            </div>
+            <div id="projectChecklist" class="checklist"></div>
+            <button id="markProjectCompleteBtn" class="btn btn-secondary">Mark Project Setup Complete</button>
+          </article>
+        </section>
+
+        <aside class="side-column">
+          <article class="card">
+            <h3>Guide Context</h3>
+            <p id="guideContextText" class="guide-context-text">
+              Load or initialize a workspace to see step guidance from the STOPS user guide.
+            </p>
+            <button id="guideSourceBtn" class="btn btn-secondary hidden" type="button">
+              Open Source Page
+            </button>
+          </article>
+        </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
